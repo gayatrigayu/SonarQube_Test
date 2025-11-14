@@ -7,7 +7,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main', url: 'https://github.com/bharathikalai/devsecops.git'
+                git branch: 'main', url: 'https://github.com/gayatrigayu/Sonarqube_test.git'
             }
         }
 
@@ -26,10 +26,10 @@ pipeline {
                     withSonarQubeEnv('MySonarQubeServer') {
                         sh """
                             sonar-scanner \
-                              -Dsonar.projectKey=devsecops \
+                              -Dsonar.projectKey=sonarqube_t \
                               -Dsonar.sources=. \
                               -Dsonar.host.url=http://localhost:9000 \
-                              -Dsonar.login=squ_86856248722108b4dded4cda711f5a8787555f18 \
+                              -Dsonar.login=squ_0c486c50b859e1416927780d1193d450383dfc12 \
                               -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info \
                               -Dsonar.exclusions=server.js,node_modules/**,coverage/**,__tests__/**
                         """
